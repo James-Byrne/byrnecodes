@@ -1,7 +1,7 @@
 ---
 layout: blog_post
 title: "A map of my agent skills"
-description: "Seven roles my AI coding agents play at work, how they hand work to each other, and the points where nothing moves until a person says yes."
+description: "Seven roles my AI coding agents play at work, the points where nothing moves until a person says yes, and how to grow a map of your own."
 topics: [AI, Workflow]
 image: /assets/img/social/a-map-of-my-agent-skills.png
 date: 2026-12-22 07:00:00 +0000
@@ -33,7 +33,25 @@ Most of the work happens in one box. **Ticket** takes a ticket, writes a spec, b
 
 The red diamonds are where it all stops and waits for me. "By rule" means the agents are told not to, not that something stops them.
 
-The boxes will be different for you. The four ideas holding them together are the part worth taking.
+## It didn't start as a map
+
+I didn't design this. I built one skill, used it, built another, and only then began to chain them together.
+
+I can date it in Bogha, my archery app. The first version was one skill that took a piece of work from plan to finished branch and stopped once for my approval. Review and QA came the next day. It was nearly two weeks before build handed over to QA by itself, and more than ten before there was a supervisor. It came last because until then there was nothing to supervise.
+
+The boxes kept changing too. The review skill alone has been edited in about 90 commits since. An arrow is only worth drawing once the boxes at both ends work.
+
+I have three of these maps now, and the core is the same in each: approve the plan, build it test-first, review it against the project's own rules, write down what happened. The edges are where they differ.
+
+| Project | What it grew | Why |
+|---|---|---|
+| Work | Feedback, status, staging, deploy | Other people review it and rely on it |
+| Bogha | Device checks, design audits | It runs on a phone and a watch |
+| A client's online shop | Cutting a release | Merging doesn't deploy, releasing does |
+
+The shop began with two skills copied from Bogha. The core travelled well. The release skill had to be grown there, because Bogha has nothing like it.
+
+So don't copy my boxes. The four ideas below are the part worth taking.
 
 ## Memory lives on disk, not in the chat
 
@@ -41,7 +59,7 @@ Sessions end. Context fills up. A decision that only exists in a conversation is
 
 So every ticket has a folder with its spec, the decisions made along the way, a log and the code. Any session can open that folder, see which step the ticket reached, and carry on. I can put a ticket down for a week and pick it up in a new session without explaining it again.
 
-Bogha, my archery app, does the same inside its repo. Every piece of work is a markdown file with a dated log, and every area of the app has a document explaining why it works the way it does. A change in behaviour has to update that document in the same commit. When a document points at a line of code that no longer exists, the commit is refused.
+Bogha does the same inside its repo. Every piece of work is a markdown file with a dated log, and every area of the app has a document explaining why it works the way it does. A change in behaviour has to update that document in the same commit. When a document points at a line of code that no longer exists, the commit is refused.
 
 ## A gate is one exact question
 
@@ -49,17 +67,19 @@ Ticket stops for me four times. Each stop asks one question, such as "Approve th
 
 Where there's no gate matters just as much. Once a pull request is open as a draft, an automated review can push its own fixes to it without asking me. Nobody else is relying on a draft, and marking it ready is still my decision. If every step needed my yes, I'd soon be saying it without reading.
 
-Some rules are too important to leave to instructions at all. In Bogha, an agent that tries to change the app's code before writing a test gets this (trimmed):
+Some rules are too important to leave to instructions at all. In Bogha, an agent that tries to change the app's data or logic before writing a test gets this (trimmed):
 
 ```text
-tdd-gate: ActiveSessionBar.swift is production Swift and no test
-file has been edited since the last commit.
+tdd-gate: Bogha/Shared/Entry.swift is production Swift and no
+test file has been edited since the last commit.
 Write the failing test first, run it, watch it fail, then come back.
 ```
 
 That's a hook, a script that runs before the edit and can refuse it. Ask an agent to write tests first and it will agree, then sometimes not do it. It can't agree its way past this.
 
-There is a way around it, on purpose: write down the reason, and it's logged. Since late September, 595 commits have touched the app's production code, and 82 of them carry a reason for having no new test. The typical ones are dull: moving a file, or deleting code nothing used. The aim was never zero exceptions. It was that skipping a test leaves a note.
+It doesn't cover everything. Most screens are exempt, because a simulator is a better judge of those. There's also a way around it, on purpose: write down the reason, and it's logged.
+
+Since late September, 436 commits have touched code the rule covers. In 373 of them a test changed too, and 56 carry a written reason, usually a dull one like a moved file or a reworded comment. The other seven were tiny and got past with neither, all in the first two weeks. The aim was never zero exceptions. It was that skipping a test leaves a note.
 
 ## Coordinate without taking over
 
@@ -67,11 +87,9 @@ The supervisor sees everything in a project: a new review comment, a failed buil
 
 That's because the session that built something knows why it's built that way. A supervisor resolving a conflict would be working from the code alone. The owning session has the spec, the decisions and the approach that didn't work. It also asks me the push question itself, so my yes goes to the one that knows what it's pushing.
 
-I've since built a stricter one for Bogha, where hooks hold the supervisor to its role: it's refused the tools to edit a file. It can keep up to four builds going and answer housekeeping questions, like whether to carry on in a fresh session. For technical questions it writes down what it would have said, then asks me anyway. If its answers keep matching mine, I'll let it give some of them.
+Bogha's is stricter. Hooks refuse it the tools to edit a file, and it can't approve a merge. It answers housekeeping questions itself, like whether to carry on in a fresh session. For technical ones it writes down what it would have said, then asks me anyway. When it passes on my answer it has to use my exact words, because a summary of my yes isn't my yes.
 
-When it passes on an answer from me, it has to pass on my exact words. A summary of my yes isn't my yes. And it can't approve a merge at all.
-
-It's new, and only two approvals have gone through it so far, so treat that one as a design, not a result.
+It's also new. Only two approvals have gone through it so far, so treat it as a design, not a result.
 
 ## Test the comment before you fix the code
 
@@ -81,9 +99,17 @@ Feedback treats each comment as a claim. It checks the claim against the code as
 
 Review works the same way in reverse. It rechecks its own findings before I see them, and I choose which ones get posted.
 
-## Draw your own
+## Grow your own
 
-I wouldn't copy my boxes. I'd start with these questions and see where they put the gates:
+If I were starting again, I'd do it in the same order:
+
+1. **Write one skill** for the job you repeat most, and use it on real work.
+2. **When a run goes wrong, fix the skill**, not just the chat. The next run starts from the skill.
+3. **When you keep carrying the same thing from one skill to the next, make that the hand-off.** That's your first arrow.
+4. **When an instruction keeps being missed, make it a hook.**
+5. **Add a supervisor last**, when there's enough going on to need one.
+
+Then draw it. The core will probably look like mine. These questions find the edges:
 
 - **What does a merge release, and to whom?** Merging in Bogha ships nothing, so the merge can be the last gate. If every merge deploys, the gates have to come before it.
 - **What can't your tests see?** Put a person or a real device there. [Green suites, broken app](/2026/12/22/green-suites-broken-app) is what happens when you find out late.
@@ -92,4 +118,4 @@ I wouldn't copy my boxes. I'd start with these questions and see where they put 
 
 None of this makes an agent right. [Stacking checks](/2026/11/16/test-first-delivery-with-ai-agents) is how you catch it being wrong. The map is how you know who was supposed to.
 
-If your team is running agents and the gaps between them are getting harder to see, [get in touch](#contact-heading). I can help you draw the map, or build what's on it.
+If your team is running agents and the gaps between them are getting harder to see, [get in touch](#contact-heading). I can help you pick the first skill, or connect the ones you already have.
