@@ -31,6 +31,9 @@ test('every page shares a 1200×630 card of its own', () => {
     '2018/07/18/ember-a-retrospective.html': 'ember-a-retrospective',
     '2019/06/05/types-in-ember.html': 'types-in-ember',
     '2020/01/03/ember-and-tailwind.html': 'ember-and-tailwind',
+    '2026/11/16/test-first-delivery-with-ai-agents.html': 'test-first-delivery-with-ai-agents',
+    '2026/12/22/green-suites-broken-app.html': 'green-suites-broken-app',
+    '2026/12/22/a-map-of-my-agent-skills.html': 'a-map-of-my-agent-skills',
   };
   for (const [path, card] of Object.entries(cards)) {
     const d = page(path);

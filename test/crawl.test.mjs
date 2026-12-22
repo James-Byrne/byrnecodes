@@ -8,6 +8,9 @@ const posts = [
   'https://byrnecodes.com/2018/07/18/ember-a-retrospective',
   'https://byrnecodes.com/2019/06/05/types-in-ember',
   'https://byrnecodes.com/2020/01/03/ember-and-tailwind',
+  'https://byrnecodes.com/2026/11/16/test-first-delivery-with-ai-agents',
+  'https://byrnecodes.com/2026/12/22/green-suites-broken-app',
+  'https://byrnecodes.com/2026/12/22/a-map-of-my-agent-skills',
 ];
 
 test('robots.txt allows crawling and points at the sitemap', () => {

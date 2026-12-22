@@ -6,6 +6,8 @@ topics: [AI, Testing, Workflow]
 image: /assets/img/social/test-first-delivery-with-ai-agents.png
 ---
 
+> Update, December 2026: the design gap I describe near the end has started to close. Review and the simulator check now hold every changed screen to a written design standard, and a separate skill audits a whole flow and checks it again once the fixes are in. The numbers below are from mid-November.
+
 ## The problem with fast
 
 AI coding agents are fast. Give one a vague request and it will happily write a few hundred lines, tell you it's done, and be wrong in ways you won't notice until a user does. Speed isn't the hard part any more. Knowing the change is right is.
@@ -28,7 +30,7 @@ Stack enough of them and the pipeline can build complex features, as long as wha
 
 Every piece of work is a card: a small markdown file with a type, a status and a link to its spec. An agent picks up the top ready card, writes a plan, and stops. Nothing gets built until I've read the plan and said yes.
 
-The exception is small, well-defined cards that almost certainly don't need me at the plan stage. Those can run unattended in a batch, which is a post of its own.
+The exception is small, well-defined cards that almost certainly don't need me at the plan stage. Those can run unattended in a batch.
 
 The card is the unit of everything: one card per branch, and commits carry a `Card:` trailer so I can find a card's whole history later. When a defect turns up halfway through, it doesn't get fixed quietly in the same branch. It gets its own card.
 
@@ -56,13 +58,13 @@ Either way the call is mine. When the verdict says a real device is needed, I ge
 
 Passing tests aren't proof the app works. Bogha syncs through SwiftData and CloudKit, and in September a change renamed a stored property. It compiled, passed both test suites, and then failed to open every existing store. The tests never saw it because they start from an empty in-memory store. The iPhone app quietly fell back to one too and looked healthy; only the watch crashed.
 
-The tests had a hole. The plan didn't: it said to open the app over data saved by the old version, and that caught it before it merged. That's now a rule for every schema change, and QA treats any change to the model or sync code as high risk, so it needs a real device before it merges.
+The tests had a hole. The plan didn't: it said to open the app over data saved by the old version, and that caught it before it merged. That's now a rule for every schema change, and QA treats any change to the model or sync code as high risk, so it needs a real device before it merges. The full story is in [Green suites, broken app](/2026/12/22/green-suites-broken-app).
 
 ## What the numbers say, and what they don't
 
 In the eight weeks since I started working this way, Bogha has shipped 166 cards: 34 features, 40 defects, and the rest chores and QA. Most features shipped within a day of being started. Device QA sent three cards back, and none of the three was a bug: each time, I'd changed my mind about what I wanted once I had it in my hand.
 
-That reads like a success story. It isn't one yet. Bogha is an unreleased prototype that I build in my spare time, so QA has been lenient, and nothing in the pipeline checks design or UX well enough. The code works, but the features don't always fit together and parts of it need a refactor. The slices are good at making sure what gets built works. They can't tell me whether it was the right thing to build. That's a post of its own.
+That reads like a success story. It isn't one yet. Bogha is an unreleased prototype that I build in my spare time, so QA has been lenient, and nothing in the pipeline checks design or UX well enough. The code works, but the features don't always fit together and parts of it need a refactor. The slices are good at making sure what gets built works. They can't tell me whether it was the right thing to build.
 
 ## What I'd tell you to steal
 
@@ -72,6 +74,6 @@ That reads like a success story. It isn't one yet. Bogha is an unreleased protot
 - Treat "the tests pass" as necessary, not sufficient: run the real thing.
 - Keep the merge decision human.
 
-None of these slices are specific to Bogha, but the way they fit together is. Bogha isn't deployed when a branch merges, so a card can wait for me. A web service that deploys on every push has no such gap, and its checks have to finish before the merge. A product with real users needs a design slice I don't have yet. The pipeline has to fit the project and how it ships.
+None of these slices are specific to Bogha, but the way they fit together is. Bogha isn't deployed when a branch merges, so a card can wait for me. A web service that deploys on every push has no such gap, and its checks have to finish before the merge. A product with real users needs a design slice I don't have yet. The pipeline has to fit the project and how it ships. [A map of my agent skills](/2026/12/22/a-map-of-my-agent-skills) shows a larger version, with more people and more places to stop.
 
 If your team is bringing agents into how it builds software, or already has and isn't sure it can trust what ships, [get in touch](#contact-heading). I can set up a pipeline that fits your stack, or review the one you have.
